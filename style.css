@@ -2286,3 +2286,21 @@ html.lenis body {
 .lenis.lenis-scrolling iframe {
     pointer-events: none;
 }
+
+/* BOOTSTRAP ICONS - HOBBY */
+
+.hobby-symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #d9dcda;
+
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.hobby-symbol i {
+    display: inline-block;
+    font-size: inherit;
+}
