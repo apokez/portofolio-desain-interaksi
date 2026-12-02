@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Website portofolio pribadi — profil, pendidikan, jadwal kuliah, hobi, dan cerita perjalanan.">
+
+    <title>Portofolio | Faiz Arsya Nafiza</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS UTAMA -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- VIDEO TRANSITION   -->
+    <style>
+        .intro-scene {
+            --intro-hero-height: clamp(760px, 100svh, 1100px);
+
+            position: relative;
+            isolation: isolate;
+
+            background: #f3f5f2;
+        }
+
+        /* VIDEO BACKGROUND */
+
+        .intro-video-layer {
+            position: absolute;
+            z-index: 0;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            height: calc(var(--intro-hero-height) + 430px);
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+            background: #17221e;
+        }
+
+        .intro-bg-video {
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+        }
+
+
+        /* Dark cinematic overlay */
+
+        .intro-video-layer::before {
+            content: "";
+
+            position: absolute;
+            z-index: 1;
+
+            inset: 0;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(8, 14, 12, .78) 0%,
+                    rgba(8, 14, 12, .45) 48%,
+                    rgba(8, 14, 12, .18) 100%),
+                linear-gradient(0deg,
+                    rgba(6, 12, 10, .58),
+                    transparent 45%);
+        }
+
+
+        /* Fade video into About background */
+
+        .intro-video-layer::after {
+            content: "";
+
+            position: absolute;
+            z-index: 2;
+
+            inset: 0;
+
+            background: linear-gradient(to bottom,
+                    transparent 0%,
+                    transparent calc(100% - 340px),
+                    rgba(243, 245, 242, .65) calc(100% - 190px),
+                    rgba(243, 245, 242, .92) calc(100% - 100px),
+                    #f3f5f2 100%);
+
+            pointer-events: none;
+        }
+
+
+        /* HERO + ABOUT LAYERS */
+
+        .intro-scene .hero {
+            position: relative;
+            z-index: 1;
+
+            height: var(--intro-hero-height);
+
+            min-height: 0;
+            max-height: none;
+
+            background: transparent !important;
+
+            isolation: auto;
+        }
+
+        .intro-scene .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .intro-scene .hero-bottom {
+            position: absolute;
+            z-index: 2;
+        }
+
+        .intro-scene .about-section {
+            position: relative;
+            z-index: 1;
+
+            background: transparent !important;
+        }
+
+        .intro-scene .about-card {
+            background: rgba(255, 255, 255, .72);
+        }
+
+
+        /* Disable old Hero video layer */
+
+        .intro-scene .hero-video,
+        .intro-scene .hero-shade,
+        .intro-scene .hero-grain {
+            display: none;
+        }
+
+
+        /* NAVBAR UNDERLINE ANIMATION */
+
+        .nav-link {
+            position: relative;
+
+            transition: color .3s ease;
+        }
+
+        .nav-link::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: -9px;
+
+            width: 100%;
+            height: 2px;
+
+            border-radius: 2px;
+
+            background: #c7e3d1;
+
+            transform: scaleX(0);
+            transform-origin: left center;
+
+            transition: transform .35s cubic-bezier(.65, 0, .35, 1);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #fff;
+        }
+
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+
+        /* RESPONSIVE MOBILE */
+
+        @media (max-width: 700px) {
+
+            .intro-scene {
+                --intro-hero-height: max(720px, 100svh);
+            }
+
+            .intro-video-layer {
+                height: calc(var(--intro-hero-height) + 350px);
+            }
+
+            .intro-video-layer::after {
+                background: linear-gradient(to bottom,
+                        transparent 0%,
+                        transparent calc(100% - 290px),
+                        rgba(243, 245, 242, .72) calc(100% - 170px),
+                        rgba(243, 245, 242, .95) calc(100% - 75px),
+                        #f3f5f2 100%);
+            }
+
+            .nav-link::after {
+                bottom: -5px;
+            }
+
+        }
+
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+            .intro-bg-video {
+                display: none;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <header class="site-header">
+
+        <nav class="navbar glass" aria-label="Navigasi utama">
+
+            <a class="brand" href="#home">
+                arsyaafzn<span>.</span>
+            </a>
+
+
+            <div class="nav-links">
+
+                <a href="#home" class="nav-link active">
+                    Home
+                </a>
+
+                <a href="#pendidikan" class="nav-link">
+                    Pendidikan
+                </a>
+
+                <a href="#jadwal" class="nav-link">
+                    Jadwal Kuliah
+                </a>
+
+                <a href="#informasi" class="nav-link">
+                    Informasi Lain
+                </a>
+
+            </div>
+
+
+            <a class="nav-contact" href="mailto:arsa44225@gmail.com">
+                Kontak <span aria-hidden="true">↗</span>
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <main>
+
+        <!-- INTRO SCENE -->
+        <div class="intro-scene">
+
+
+            <!-- SHARED BACKGROUND VIDEO -->
+
+            <div class="intro-video-layer" aria-hidden="true">
+
+                <video class="intro-bg-video" autoplay muted loop playsinline preload="auto"
+                    poster="assets/images/hero-poster-placeholder.svg">
+
+                    <source src="assets/video/hero.mp4" type="video/mp4">
+
+                </video>
+
+            </div>
+
+
+            <!-- HERO/HERO -->
+            <section class="hero" id="home">
+
+
+                <div class="hero-content page-shell">
+
+                    <p class="eyebrow hero-eyebrow">
+
+                        <span class="status-dot"></span>
+
+                        PERSONAL PORTFOLIO · 2026
+
+                    </p>
+
+
+                    <h1>
+                        Halo, saya<br>
+                        <span>Faiz Arsya Nafiza</span>
+                    </h1>
+
+
+                    <p class="hero-description">
+                        Aku adalah seorang mahasiswa yang ingin sekali mengekspresikan diri melalui perjalanan,
+                        pengalaman, dan momen-momen kecil yang aku temui di sekitar.
+                        Website ini menjadi ruang kecil untuk menyimpan cerita dan hal-hal yang aku sukai.
+                    </p>
+
+
+                    <div class="hero-actions">
+
+                        <a class="button button-light" href="#about">
+                            Kenali Saya
+                        </a>
+
+                        <a class="text-link" href="#informasi">
+                            Lihat cerita saya
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="hero-bottom page-shell">
+
+                    <span></span>
+
+                    <span class="aria-hidden=true"></span>
+
+                    <span class="hero-location">
+                        BANYUWANGI · 2026
+                    </span>
+
+                </div>
+
+
+            </section>
+
+            <!-- ABOUT -->
+            <section class="section about-section" id="about">
+
+                <div class="page-shell">
+
+
+                    <div class="section-heading">
+
+                        <p class="eyebrow">
+                            01 / ABOUT ME
+                        </p>
+
+                        <span class="section-index">
+                            A LITTLE INTRODUCTION
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="about-card glass-light">
+
+
+                        <!-- ABOUT TEXT -->
+
+                        <div class="about-copy">
+
+                            <p class="eyebrow muted-eyebrow">
+                                HELLO, NICE TO MEET YOU!
+                            </p>
+
+
+                            <h2>
+                                Saya <span>Faiz Arsya Nafiza</span>
+                            </h2>
+
+
+                            <h3>
+                                Mahasiswa · Eksplore · Experience
+                            </h3>
+
+
+                            <p class="body-copy">
+
+                                Saya sengaja mengisi web ini dengan sebuah perjalanan yang saya impikan sejak kecil, 
+                                yaitu mengekspresikan diri melalui perjalanan bermain di outdoor, teringat masa kecil saya yang ingin sekali menjadi aktor utama BOLANG TRANS7, 
+                                dan juga mengabadikan pengalaman, pada momen-momen kecil yang saya temui di sekitar. 
+                                Saya suka menjelajah aktivitas alam, serta mengabadikan momen
+                                melalui foto dan video.
+
+                            </p>
+
+
+                            <p class="body-copy">
+
+                                Website ini menjadi ruang kecil untuk mengenal
+                                perjalanan pendidikan, hobi, dan hal-hal yang
+                                saya sukai.
+
+                            </p>
+
+                            <div class="about-meta">
+
+                                <div>
+
+                                    <span class="meta-label">
+                                        DOMISILI
+                                    </span>
+
+                                    <strong>
+                                        Sumberberas, Muncar, Banyuwangi,
+                                        Jawa Timur, Indonesia
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span class="meta-label">
+                                        STATUS
+                                    </span>
+
+                                    <strong>
+                                        Mahasiswa aktif
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <a class="button button-dark" href="mailto:arsa44225@gmail.com">
+                                Hubungi Saya
+                            </a>
+
+                        </div>
+
+
+
+                        <!-- ABOUT PHOTO -->
+
+                        <div class="about-visual">
+
+                            <div class="portrait-frame">
+
+                                <img src="./assets/images/foto-profile.jpg" alt="Foto profil Faiz Arsya Nafiza">
+
+                            </div>
+
+
+                            <div class="floating-note glass">
+
+                                <span class="note-icon">
+                                    Fz
+                                </span>
+
+                                <span>
+                                    Collect moments,<br>
+                                    not just things.
+                                </span>
+
+                            </div>
+
+
+                            <span class="visual-orbit orbit-one" aria-hidden="true"></span>
+
+                            <span class="visual-orbit orbit-two" aria-hidden="true"></span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </div>
+        <!-- END INTRO SCENE -->
+
+        <!-- PENDIDIKAN -->
+        <section class="section education-section" id="pendidikan">
+
+            <div class="page-shell">
+
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">
+                        02 / EDUCATION
+                    </p>
+
+                    <span class="section-index">
+                        LEARNING JOURNEY
+                    </span>
+
+                </div>
+
+
+
+                <div class="section-intro">
+
+                    <h2>
+                        Perjalanan <span>pendidikan.</span>
+                    </h2>
+
+                    <p>
+                        Riwayat pendidikan, pelatihan, dan pengalaman
+                        belajar yang membentuk proses saya sampai hari ini.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline">
+
+                    <!-- PENDIDIKAN 1 -->
+                    <article class="timeline-item">
+
+                        <div class="education-logo">
+                            <img src="./assets/images/poliwangi.jpg" alt="Logo Politeknik Negeri Banyuwangi">
+                        </div>
+
+                        <div class="timeline-date">
+                            2026 — SEKARANG
+                        </div>
+
+                        <div class="timeline-content">
+                            <p class="eyebrow">PERGURUAN TINGGI</p>
+
+                            <h3>Politeknik Negeri Banyuwangi</h3>
+
+                            <p>
+                                Program Studi Teknik Rekayasa Perangkat Lunak |
+                                Jurusan Bisnis dan Informatika.
+                            </p>
+
+                            <span class="tag">Mahasiswa</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- PENDIDIKAN 2 -->
+                    <article class="timeline-item">
+
+                        <div class="education-logo">
+                            <img src="./assets/images/smk17muncar.jpg" alt="Logo SMK 17 Agustus 1945 Muncar">
+                        </div>
+
+                        <div class="timeline-date">
+                            2023 — 2026
+                        </div>
+
+                        <div class="timeline-content">
+                            <p class="eyebrow">SEKOLAH MENENGAH KEJURUAN</p>
+
+                            <h3>SMK 17 Agustus 1945 Muncar</h3>
+
+                            <p>
+                                Jurusan Rekayasa Perangkat Lunak.
+                            </p>
+
+                            <span class="tag">Lulus</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- PELATIHAN 3 -->
+                    <article class="timeline-item">
+
+                        <div class="education-logo">
+                            <img src="./assets/images/stikom.png" alt="Logo STIKOM">
+                        </div>
+
+                        <div class="timeline-date">
+                            2023
+                        </div>
+
+                        <div class="timeline-content">
+                            <p class="eyebrow">WORKSHOP & PELATIHAN</p>
+
+                            <h3>Workshop Figma — STIKOM</h3>
+
+                            <p>
+                                Mengikuti pelatihan dasar UI/UX Design
+                                menggunakan Figma.
+                            </p>
+
+                            <span class="tag">UI/UX Design</span>
+                        </div>
+
+                    </article>
+
+                </div>
+        </section>
+
+        <!-- JADWAL KULIAH -->
+        <section class="section schedule-section" id="jadwal">
+
+            <div class="page-shell">
+
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">
+                        03 / CLASS SCHEDULE
+                    </p>
+
+                    <span class="section-index">
+                        WEEKLY ROUTINE
+                    </span>
+
+                </div>
+
+
+
+                <div class="section-intro">
+
+                    <h2>
+                        Jadwal <span>kuliah.</span>
+                    </h2>
+
+                    <p>
+                        Aktivitas perkuliahan saya dalam satu minggu.
+                    </p>
+
+                </div>
+
+
+
+                <div class="table-wrap glass-light">
+
+                    <table class="schedule-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Hari</th>
+                                <th>Waktu</th>
+                                <th>Mata Kuliah</th>
+                                <th>Dosen</th>
+                                <th>Ruang</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    <span class="day-pill">Senin</span>
+                                </td>
+
+                                <td>07.30 - 10.40</td>
+
+                                <td>Algoritma & Pemrograman</td>
+
+                                <td>Eka Novita Sari, S.Kom, M.Kom</td>
+
+                                <td>Lab Coworking</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <span class="day-pill">Selasa</span>
+                                </td>
+
+                                <td>09.10 - 16.20</td>
+
+                                <td>Bahasa Inggris | Desain Interaki</td>
+
+                                <td>Subayil, M.Pd | Farizqi Panduardi, S.ST., M.T</td>
+
+                                <td>A3.03 | Lab Program 2</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <span class="day-pill">Rabu</span>
+                                </td>
+
+                                <td>09.10 - 16.20</td>
+
+                                <td>Kesehatan dan Keselamatan Kerja | Pengantar Teknologi Informasi</td>
+
+                                <td>Arif Fahmi, S.T., M.T | Furiansyah Dipraja, S.T., M.Kom</td>
+
+                                <td>G7.04 | A3.01</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <span class="day-pill">Kamis</span>
+                                </td>
+
+                                <td>07.30 - 16.20</td>
+
+                                <td>
+                                    Matematika Teknik | Matematika Diskrit | Sistem Operasi
+                                </td>
+
+                                <td>Siska Aprilia Hardiyati, S.Pd., M.Si | Arum Andary Ratri, S.Si., M.Si | Sepyan
+                                    Purnama Kristanto, S.Kom, M.Kom</td>
+
+                                <td>A3.01 | G7.10 | Lab Design</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMASI LAIN -->
+        <section class="section more-section" id="informasi">
+
+            <div class="page-shell">
+
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">
+                        04 / BEYOND CAMPUS
+                    </p>
+
+                    <span class="section-index">
+                        LIFE OUTSIDE CLASS
+                    </span>
+
+                </div>
+
+
+                <div class="section-intro">
+
+                    <h2>
+                        Hal lain tentang <span>saya.</span>
+                    </h2>
+
+                    <p>
+                        Beberapa hal sederhana yang saya sukai
+                        dan momen yang ingin saya simpan.
+                    </p>
+
+                </div>
+
+
+
+                <!-- HOBI -->
+
+                <div class="hobby-grid">
+
+
+                    <article class="hobby-card hobby-feature glass-light">
+
+                        <span class="hobby-symbol">⌁</span>
+
+                        <p class="eyebrow muted-eyebrow">
+                            HOBI
+                        </p>
+
+                        <h3>
+                            Mengekspresikan diri melalui perjalanan
+                        </h3>
+
+                        <p>
+                            Traveling, menikmati suasana baru,
+                            dan mencari pengalaman di luar rutinitas.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="hobby-card glass-light">
+
+                        <span class="hobby-symbol">◎</span>
+
+                        <p class="eyebrow muted-eyebrow">
+                            FAVORITE MOMENT
+                        </p>
+
+                        <h3>
+                            Foto & videografi
+                        </h3>
+
+                        <p>
+                            Mengabadikan momen hal kecil yang sangat berharga
+                            selama perjalanan.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="hobby-card glass-light">
+
+                        <span class="hobby-symbol">✳</span>
+
+                        <p class="eyebrow muted-eyebrow">
+                            Hal yang ingin dicapai namun belum sempat
+                        </p>
+
+                        <h3>
+                            Outdoor experience
+                        </h3>
+
+                        <p>
+                            Selain suka eksplorasi alam dan petualangan,
+                            waktu kecil saya ingin sekali menjadi aktor utama BOLANG TRANS7.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+
+
+                <!-- GALERI FOTO -->
+
+                <div class="gallery-heading">
+
+                    <div>
+
+                        <p class="eyebrow muted-eyebrow">
+                            PERSONAL GALLERY
+                        </p>
+
+                        <h3>
+                            Potongan momen.
+                        </h3>
+
+                    </div>
+
+                    <span>
+                        FOTO & PERJALANAN
+                    </span>
+
+                </div>
+
+
+
+                <div class="photo-grid">
+
+
+                    <figure class="photo-tile photo-tall">
+
+                        <img src="./assets/images/momen-1.jpg" alt="Momen perjalanan pertama" loading="lazy">
+
+                        <figcaption>
+                            First look / 01
+                        </figcaption>
+
+                    </figure>
+
+
+
+                    <figure class="photo-tile">
+
+                        <img src="./assets/images/momen-2.jpg" alt="Momen perjalanan kedua" loading="lazy">
+
+                        <figcaption>
+                            Friend / 02
+                        </figcaption>
+
+                    </figure>
+
+
+
+                    <figure class="photo-tile">
+
+                        <img src="./assets/images/momen-3.jpg" alt="Momen perjalanan ketiga" loading="lazy">
+
+                        <figcaption>
+                            Quality time / 03
+                        </figcaption>
+
+                    </figure>
+
+
+                </div>
+
+
+
+                <!-- VIDEO PERJALANAN -->
+
+                <div class="video-feature glass-light">
+
+
+                    <div class="video-copy">
+
+                        <p class="eyebrow muted-eyebrow">
+                            MOTION DIARY
+                        </p>
+
+                        <h3>
+                            Alam, perjalanan,<br>
+                            <span>dan momen kecil.</span>
+                        </h3>
+
+                        <p>
+                            Ini adalah video perjalanan yang saya buat untuk
+                            mengabadikan momen-momen kecil yang saya temui
+                            selama menjelajah alam dan lingkungan sekitar
+                            sewaktu masih sekolah, dan juga beberapa
+                            perjalanan singkat di luar rutinitas sekolah.
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="video-frame">
+
+                        <video controls preload="metadata" poster="assets/images/video-poster-placeholder.jpeg">
+
+                            <source src="assets/video/journey.mp4" type="video/mp4">
+
+                        </video>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="page-shell">
+
+            <div class="footer-main">
+
+                <!-- BRAND -->
+                <div class="footer-identity">
+
+                    <a class="brand footer-brand" href="#home">
+                        arsyaafzn<span>.</span>
+                    </a>
+
+                    <p class="footer-description">
+                        Terima kasih sudah berkunjung.
+                        Sampai bertemu di perjalanan dan cerita berikutnya.
+                    </p>
+
+                </div>
+
+
+                <!-- SOCIAL MEDIA -->
+                <div class="footer-connect">
+
+                    <p class="footer-label">
+                        LET'S CONNECT
+                    </p>
+
+                    <div class="footer-socials">
+
+                        <!-- INSTAGRAM -->
+                        <a class="footer-social-link" href="https://www.instagram.com/arsyafzn/" target="_blank"
+                            rel="noopener noreferrer" aria-label="Instagram">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="5" />
+
+                                <circle cx="12" cy="12" r="4" />
+
+                                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                            </svg>
+
+                            <span>Instagram</span>
+                        </a>
+
+
+                        <!-- GITHUB -->
+                        <a class="footer-social-link" href="https://github.com/apokez" target="_blank"
+                            rel="noopener noreferrer" aria-label="GitHub">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" stroke="none"
+                                    d="M12 .9A11.1 11.1 0 0 0 .9 12c0 4.9 3.18 9.06 7.59 10.53.55.1.75-.24.75-.53v-2.05c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.12 2.94.71.78 1.14 1.77 1.14 2.99 0 4.28-2.6 5.22-5.08 5.5.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 23.1 12C23.1 5.86 18.14.9 12 .9z" />
+                            </svg>
+
+                            <span>GitHub</span>
+                        </a>
+
+
+                        <!-- EMAIL -->
+                        <a class="footer-social-link" href="mailto:arsa44225@gmail.com" aria-label="Email">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+
+                                <path d="m3 7 9 6 9-6" />
+                            </svg>
+
+                            <span>Email</span>
+                        </a>
+
+                    </div>
+
+
+                    <a class="back-top" href="#home">
+                        Kembali ke atas
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- COPYRIGHT -->
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 arsyaafzn. All rights reserved.
+                </span>
+
+                <span>
+                    MADE WITH CURIOSITY
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- LENIS SMOOTH SCROLL -->
+    <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+
+    <script>
+        const lenis = new Lenis({
+            autoRaf: true,
+
+            duration: 1.2,
+
+            easing: (t) => Math.min(
+                1,
+                1.001 - Math.pow(2, -10 * t)
+            ),
+
+            smoothWheel: true,
+
+            wheelMultiplier: 1,
+
+            anchors: {
+                offset: 112
+            },
+
+            stopInertiaOnNavigate: true,
+
+            respectReducedMotion: true
+        });
+    </script>
+
+
+    <!-- NAVBAR ACTIVE ANIMATION -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const navLinks = document.querySelectorAll(".nav-link");
+
+            const sectionIds = [
+                "home",
+                "pendidikan",
+                "jadwal",
+                "informasi"
+            ];
+
+            const sections = sectionIds
+                .map(id => document.getElementById(id))
+                .filter(section => section !== null);
+
+
+            // SET ACTIVE MENU
+
+            function setActiveLink(sectionId) {
+
+                navLinks.forEach(link => {
+
+                    const target = link.getAttribute("href");
+
+                    const isActive = target === `#${sectionId}`;
+
+                    link.classList.toggle("active", isActive);
+
+                    if (isActive) {
+                        link.setAttribute("aria-current", "page");
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
+
+                });
+
+            }
+
+
+            // MENU CLICK
+
+            navLinks.forEach(link => {
+
+                link.addEventListener("click", function () {
+
+                    const sectionId = this
+                        .getAttribute("href")
+                        .substring(1);
+
+                    setActiveLink(sectionId);
+
+                });
+
+            });
+
+
+            // SCROLL OBSERVER
+
+            const observer = new IntersectionObserver(
+
+                function (entries) {
+
+                    const visibleSections = entries
+                        .filter(entry => entry.isIntersecting)
+                        .sort(
+                            (a, b) =>
+                                b.intersectionRatio - a.intersectionRatio
+                        );
+
+                    if (visibleSections.length > 0) {
+
+                        const activeSection = visibleSections[0];
+
+                        setActiveLink(activeSection.target.id);
+
+                    }
+
+                },
+
+                {
+                    root: null,
+                    rootMargin: "-40% 0px -50% 0px",
+                    threshold: 0
+                }
+
+            );
+
+
+            // OBSERVE SECTIONS
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+
+            // INITIAL ACTIVE MENU
+
+            const initialHash = window.location.hash.substring(1);
+
+            if (sectionIds.includes(initialHash)) {
+                setActiveLink(initialHash);
+            } else {
+                setActiveLink("home");
+            }
+
+
+            // UPDATE AFTER PAGE LOAD
+
+            window.addEventListener("load", function () {
+
+                const currentHash = window.location.hash.substring(1);
+
+                if (sectionIds.includes(currentHash)) {
+                    setActiveLink(currentHash);
+                }
+
+            });
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
